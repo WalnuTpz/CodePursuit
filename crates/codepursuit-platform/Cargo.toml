@@ -1,0 +1,18 @@
+[package]
+name = "codepursuit-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ignore = "0.4"
+rustix = { version = "1.1.4", default-features = false, features = ["event", "fs", "net", "process", "pty", "std", "termios"] }
+ureq = { version = "=3.4.0", default-features = false, features = ["rustls"] }
+sha2 = "0.10.9"
+codepursuit-core = { path = "../codepursuit-core" }
+codepursuit-protocol = { path = "../codepursuit-protocol" }
+
+[lints]
+workspace = true

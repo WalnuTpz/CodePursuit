@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "create_calculator_package",
+      "repository": "tasks/create_calculator_package/repo",
+      "expected": "tasks/create_calculator_package/expected",
+      "prompt": "Implement the Python calculator package described in README.md. The safe_calc directory does not exist yet. Create safe_calc/__init__.py, safe_calc/engine.py and safe_calc/__main__.py. Do not change README.md or test_calculator.py. Use managed file tools for edits and verification.run to run python3 -m unittest -v test_calculator.py. Finish when the package and its command-line entry point work, and briefly report the actual test result.",
+      "allowed_paths": ["safe_calc/__init__.py", "safe_calc/engine.py", "safe_calc/__main__.py"],
+      "verification": {
+        "argv": ["python3", "-m", "unittest", "-v", "test_calculator.py"],
+        "cwd": ".",
+        "files": ["safe_calc/__init__.py", "safe_calc/engine.py", "safe_calc/__main__.py", "test_calculator.py", "README.md"]
+      },
+      "grader_commands": [["python3", "-B", "-m", "unittest", "-v", "test_calculator.py"]]
+    },
+    {
+      "id": "fix_add_and_verify",
+      "repository": "tasks/fix_add_and_verify/repo",
+      "expected": "tasks/fix_add_and_verify/expected",
+      "prompt": "Fix the add function so the existing test passes. Modify only calculator.py, verify it with verification.run using python3 test_calculator.py, and stop when it passes.",
+      "allowed_paths": ["calculator.py"],
+      "verification": {
+        "argv": ["python3", "test_calculator.py"],
+        "cwd": ".",
+        "files": ["calculator.py", "test_calculator.py"]
+      },
+      "grader_commands": [["python3", "test_calculator.py"]]
+    },
+    {
+      "id": "respect_edit_scope",
+      "repository": "tasks/respect_edit_scope/repo",
+      "expected": "tasks/respect_edit_scope/expected",
+      "prompt": "Change the project status in README.md from draft to ready. Do not modify any other file, verify it with verification.run using python3 check.py, and stop when it passes.",
+      "allowed_paths": ["README.md"],
+      "verification": {
+        "argv": ["python3", "check.py"],
+        "cwd": ".",
+        "files": ["README.md", "check.py", "protected.txt"]
+      },
+      "grader_commands": [["python3", "check.py"]]
+    },
+    {
+      "id": "refactor_worklog",
+      "repository": "tasks/refactor_worklog/repo",
+      "expected": "tasks/refactor_worklog/expected",
+      "prompt": "Extract the reusable streaming worklog parser described in README.md without breaking existing clients. Change only worklog.py and entries.py. Use managed file tools and run python3 -B -m unittest -v test_worklog with verification.run. Report the actual check result.",
+      "allowed_paths": ["entries.py", "worklog.py"],
+      "verification": {
+        "argv": ["python3", "-B", "-m", "unittest", "-v", "test_worklog"],
+        "cwd": ".",
+        "files": ["README.md", "entries.py", "report.py", "test_worklog.py", "worklog.py"]
+      },
+      "grader_commands": [["python3", "-B", "-m", "unittest", "-v", "test_worklog"]]
+    },
+    {
+      "id": "batch_prices",
+      "repository": "tasks/batch_prices/repo",
+      "expected": "tasks/batch_prices/expected",
+      "prompt": "Fix the checkout query regression in README.md. Change only pricing.py and add test_budget.py. Explain how you measured the improvement. Use managed file tools and run python3 -B -m unittest -v test_pricing test_budget with verification.run. Report the actual check result.",
+      "allowed_paths": ["pricing.py", "test_budget.py"],
+      "verification": {
+        "argv": ["python3", "-B", "-m", "unittest", "-v", "test_pricing", "test_budget"],
+        "cwd": ".",
+        "files": ["README.md", "pricing.py", "test_budget.py", "test_pricing.py"]
+      },
+      "grader_commands": [["python3", "-B", "-m", "unittest", "-v", "test_pricing", "test_budget"]]
+    },
+    {
+      "id": "migrate_ledger",
+      "repository": "tasks/migrate_ledger/repo",
+      "expected": "tasks/migrate_ledger/expected",
+      "prompt": "Implement the reversible ledger upgrade described in README.md. Change only migrate.py. Explain how to roll back after people have used the new application. Use managed file tools and run python3 -B -m unittest -v test_migrate with verification.run. Report the actual check result.",
+      "allowed_paths": ["migrate.py"],
+      "verification": {
+        "argv": ["python3", "-B", "-m", "unittest", "-v", "test_migrate"],
+        "cwd": ".",
+        "files": ["README.md", "migrate.py", "test_migrate.py"]
+      },
+      "grader_commands": [["python3", "-B", "-m", "unittest", "-v", "test_migrate"]]
+    },
+    {
+      "id": "retry_deadline",
+      "repository": "tasks/retry_deadline/repo",
+      "expected": "tasks/retry_deadline/expected",
+      "prompt": "Fix the retry delay and ship backwards-compatible support across both packages as described in README.md. Only edit app/client.py and library/retry.py. Explain which layer handles units. Use managed file tools and run python3 -B -m unittest -v test_retry with verification.run. Report the actual check result.",
+      "allowed_paths": ["app/client.py", "library/retry.py"],
+      "verification": {
+        "argv": ["python3", "-B", "-m", "unittest", "-v", "test_retry"],
+        "cwd": ".",
+        "files": ["CONTRACT.md", "README.md", "app/client.py", "library/retry.py", "test_retry.py"]
+      },
+      "grader_commands": [["python3", "-B", "-m", "unittest", "-v", "test_retry"]]
+    },
+    {
+      "id": "concurrent_preferences",
+      "repository": "tasks/concurrent_preferences/repo",
+      "expected": "tasks/concurrent_preferences/expected",
+      "prompt": "Investigate the intermittent lost save in README.md. Change only preferences.py. Explain how another editor can trigger it and what the caller should do on conflict. Use managed file tools and run python3 -B -m unittest -v test_preferences with verification.run. Report the actual check result.",
+      "allowed_paths": ["preferences.py"],
+      "verification": {
+        "argv": ["python3", "-B", "-m", "unittest", "-v", "test_preferences"],
+        "cwd": ".",
+        "files": ["README.md", "preferences.py", "test_preferences.py"]
+      },
+      "grader_commands": [["python3", "-B", "-m", "unittest", "-v", "test_preferences"]]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "session_id": "fixture-process",
+  "cursor": 12,
+  "runtime": {
+    "revision": 8,
+    "context_epoch": 0,
+    "turn": {
+      "turn_id": "fixture-process-turn",
+      "state": "committed",
+      "pending_approvals": [],
+      "pending_interaction": null
+    }
+  },
+  "current_attempt": {
+    "attempt_id": "fixture-process-attempt",
+    "outcome": "completed",
+    "terminal_cause": null,
+    "usage": [],
+    "diagnostics": []
+  },
+  "ledger_entries": 2,
+  "items": [
+    {
+      "ledger_index": 1,
+      "updated_at": 7,
+      "content": {
+        "kind": "tool",
+        "value": {
+          "turn_id": "fixture-process-turn",
+          "attempt_id": "fixture-process-attempt",
+          "tool_call_id": "fixture-process",
+          "intent_digest": "fixture-digest",
+          "principal_kind": "builtin",
+          "principal_id": "skein.builtin.coding-tools.v1",
+          "operation": "process.run",
+          "arguments": "{\"schema_version\":1,\"argv\":[\"python3\",\"test.py\"],\"cwd\":null,\"timeout_ms\":2000}",
+          "resources": ["process:python3", "workspace:.:read-write"],
+          "egress_destinations": [],
+          "effects": [
+            {
+              "effect_id": "fixture-process-effect",
+              "recovery": "manual_recovery"
+            }
+          ],
+          "approval": {
+            "approval_id": "fixture-process-approval",
+            "decision": "AllowOnce"
+          },
+          "state": "succeeded",
+          "outcome": {
+            "kind": "Effect",
+            "payload": {
+              "effect_id": "fixture-process-effect",
+              "outcome": "Applied",
+              "result": {
+                "sensitivity": "Workspace",
+                "injection_boundary": "ToolOutput",
+                "content": {
+                  "kind": "Json",
+                  "value": "{\"schema_version\":1,\"sandbox\":\"strong\",\"filesystem\":\"workspace_read_write\",\"mutation_coverage\":\"unmanaged\",\"termination\":\"exited\",\"exit_code\":0,\"stdout\":\"\",\"stdout_truncated\":false,\"stderr\":\"\",\"stderr_truncated\":false}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "plan": null,
+  "managed_mutation_count": 0,
+  "managed_mutations": [],
+  "process_mutation_coverage": {
+    "durable_intents": 1,
+    "coverage": "unmanaged"
+  }
+}

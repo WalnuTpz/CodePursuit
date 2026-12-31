@@ -1,0 +1,3 @@
+# Fixture project
+
+Status: ready

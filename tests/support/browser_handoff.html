@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-qrsKZy9NHoAO4Ry7MPIfpWbN8LlOuReDFwTbrcnqtPY='; script-src 'sha256-KWhu8YdHTjPUB6FPaL2X6qLwC2T7WUGmHYp0tsy+pVQ='">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session handoff · CodePursuit</title>
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body {
+      color-scheme: dark;
+      --cyan: #79e5ec;
+      --muted: #a6b6c8;
+      --edge: #304052;
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: radial-gradient(ellipse at 50% 0, #112836, transparent 64%), #0a1019;
+      color: #edf4fa;
+      font: 15px/1.55 system-ui, sans-serif;
+    }
+    header, .row, button, .brand, #access { display: flex; align-items: center; gap: 10px }
+    header, .row { justify-content: space-between }
+    header {
+      width: min(90%, 760px);
+      margin: auto;
+      padding: 20px 0;
+      border-bottom: 1px solid #ffffff19;
+    }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -.6px }
+    .brand svg { color: var(--cyan) }
+    #access { color: var(--muted); font-size: 14px; text-transform: capitalize }
+    #access::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    body[data-role] #access { color: #82e4c4 }
+    main {
+      place-self: center;
+      width: min(90%, 620px);
+      margin: 36px 0 76px;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      background: #131e2b;
+      box-shadow: 0 20px 60px #03080d50;
+    }
+    h1, p, pre { margin: 0 }
+    h1 { font-size: clamp(23px, 3.5vw, 30px); letter-spacing: -.9px; line-height: 1.2 }
+    p { color: var(--muted) }
+    .caption {
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font: 600 12px/1.4 ui-monospace, monospace;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    #hint { margin-top: 10px }
+    label { display: block; margin: 26px 0 7px; font-weight: 600 }
+    input, button { font: inherit; border: 1px solid var(--edge); border-radius: 10px }
+    input { min-width: 0; flex: 1; padding: 11px 14px; background: #0a121d; font-size: 16px }
+    input::placeholder { color: #8799ac }
+    button {
+      flex: none;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 16px;
+      background: #1c2b3b;
+      color: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover:enabled { filter: brightness(1.16) }
+    button:disabled { opacity: .55; cursor: default }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px }
+    #pair { background: var(--cyan); color: #09202b; border: 0; min-height: 49px }
+    #preview, #result {
+      margin-top: 24px;
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      background: #0c1521;
+    }
+    #path, pre { font: 15px/1.6 ui-monospace, monospace; overflow-wrap: anywhere }
+    #path { padding: 11px 18px; border-bottom: 1px solid var(--edge); color: #c3d6e7 }
+    pre { white-space: pre-wrap; max-height: 28svh; overflow: auto; padding: 20px 18px; color: #99e9cc }
+    #result { padding: 16px 18px; color: var(--muted) }
+    #decision { color: #edf4fa }
+    .actions { margin-top: 20px; gap: 18px; font-size: 14px }
+    #deny { color: #ffb9b4; border-color: #874f56; background: #39232c }
+    #notice:not(:empty) { margin-top: 18px; color: #ffc397 }
+    @media (max-width: 520px) {
+      main { margin: 24px 0 56px }
+      .entry, .actions { flex-direction: column; align-items: stretch }
+      input { flex: auto }
+      #refresh { padding: 8px 11px; font-size: 14px }
+      #refresh svg { display: none }
+    }
+  </style>
+</head>
+<body data-state="unpaired">
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M14 0 28 14 14 28 0 14Z"/>
+        <path stroke="#09202b" stroke-width="2.5" d="m9 10 4 4-4 4m5 0h5"/>
+      </svg>
+      CodePursuit
+    </div>
+    <span id="access">Unpaired</span>
+  </header>
+  <main>
+    <section id="entry">
+      <p class="caption">Session handoff</p>
+      <h1>Pair with your host</h1>
+      <p id="hint">Enter the one-time code from CodePursuit. It expires in 60 seconds.</p>
+      <label for="code">Pairing code</label>
+      <div class="row entry">
+        <input id="code" type="password" autocomplete="off" spellcheck="false" autocapitalize="none"
+               placeholder="Paste code" aria-describedby="hint notice">
+        <button id="pair" disabled>Pair session</button>
+      </div>
+    </section>
+    <section id="session" hidden>
+      <div class="row">
+        <div>
+          <p class="caption" id="revision"></p>
+          <h1 id="title"></h1>
+        </div>
+        <button id="refresh">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2v5h-5M14 7a6 6 0 1 0-1 4.5"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+      <div id="preview" hidden>
+        <div id="path"></div>
+        <pre id="content"></pre>
+      </div>
+      <div class="row" id="result" hidden>
+        Last decision <strong id="decision"></strong>
+      </div>
+      <div class="row actions">
+        <p id="detail"></p>
+        <button id="deny" hidden>Deny change</button>
+      </div>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const el = id => document.getElementById(id);
+      const data = document.body.dataset;
+      const code = el('code');
+      const notice = el('notice');
+      let generation = 0;
+      let operation, binding;
+
+      function controls() {
+        code.disabled = !!operation || !!data.role;
+        el('pair').disabled = code.disabled || !code.value.trim();
+        el('refresh').disabled = el('deny').disabled = !!operation;
+      }
+
+      function reset(state, message) {
+        generation++;
+        operation = binding = null;
+        delete data.role;
+        data.state = state;
+        code.value = '';
+        el('session').hidden = el('preview').hidden = el('result').hidden = el('deny').hidden = true;
+        for (const id of ['revision', 'title', 'path', 'content', 'decision', 'detail']) {
+          el(id).textContent = '';
+        }
+        el('access').textContent = state === 'disconnected' ? 'Disconnected' : 'Unpaired';
+        el('entry').hidden = false;
+        notice.textContent = message;
+        controls();
+      }
+
+      function detach() {
+        // The pending request and the socket can both report the same loss.
+        if (data.state === 'disconnected' && !operation) return;
+        reset('disconnected', operation === 'deny'
+          ? 'Connection lost. Pair again to check the decision. Do not send it again.'
+          : 'Access ended. Pair again with a new code to view the session.');
+      }
+
+      function show(view, submitted) {
+        const pending = !!view.binding;
+        const confirmed = !submitted || view.approval?.approval_id === submitted;
+        data.state = pending ? 'pending' : view.state;
+        binding = pending && confirmed && data.role === 'reviewer' ? view.binding : null;
+        el('entry').hidden = true;
+        el('session').hidden = false;
+        el('access').textContent = data.role;
+        el('revision').textContent = 'Revision ' + view.revision;
+        el('title').textContent = pending ? 'Proposed change' : 'Turn ' + view.state.replaceAll('_', ' ');
+        el('preview').hidden = !view.preview;
+        el('path').textContent = view.preview?.path ?? '';
+        el('content').textContent = view.preview?.after_text ?? '';
+        el('result').hidden = !view.approval;
+        el('decision').textContent = view.approval?.decision ?? '';
+        el('deny').hidden = !binding;
+        el('detail').textContent = pending
+          ? (data.role === 'reader' ? 'Read-only access. A reviewer can deny this change.'
+                                    : 'Deny to keep the file as it is.')
+          : (view.state === 'active' ? 'The host is still working. Refresh to check progress.'
+                                     : 'No changes are awaiting review.');
+        notice.textContent = view.state === 'failed' ? 'The host could not finish this turn.' : '';
+        if (!confirmed) notice.textContent = 'Decision unconfirmed. Refresh to check the host record.';
+      }
+
+      async function run(action) {
+        if (operation) return;
+        const current = generation;
+        const submitted = action === 'deny' && binding.approval_id;
+        operation = action;
+        notice.textContent = '';
+        try {
+          if (action === 'pair') {
+            const request = { pair: code.value.trim() };
+            code.value = '';
+            controls();
+            const reply = await window.exchange(request);
+            if (current !== generation) return;
+            if (!['reader', 'reviewer'].includes(reply.role)) {
+              reset('unpaired', reply.error === 'occupied'
+                ? 'This role is already in use. Ask the host for an available role.'
+                : 'The code is invalid or expired. Ask the host for a new code.');
+              return;
+            }
+            data.role = reply.role;
+          } else {
+            controls();
+          }
+          if (submitted) {
+            notice.textContent = 'Waiting for the host to confirm the decision…';
+            const reply = await window.exchange({ deny: binding });
+            if (current !== generation) return;
+            if (reply.error === 'unpaired') return detach();
+            if (reply.error) {
+              binding = null;
+              el('deny').hidden = true;
+              notice.textContent = reply.error === 'busy'
+                ? 'The host is busy. Refresh to check the current decision.'
+                : 'The host declined the request. Refresh to check the current preview.';
+              return;
+            }
+          }
+          const view = await window.exchange('view');
+          if (current !== generation) return;
+          if (view.error) return detach();
+          show(view, submitted);
+        } catch {
+          if (current === generation) detach();
+        } finally {
+          if (current === generation) {
+            operation = null;
+            controls();
+          }
+        }
+      }
+
+      code.addEventListener('input', controls);
+      code.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !el('pair').disabled) run('pair');
+      });
+      el('pair').addEventListener('click', () => run('pair'));
+      el('refresh').addEventListener('click', () => run('refresh'));
+      el('deny').addEventListener('click', () => { if (binding) run('deny'); });
+      window.addEventListener('detached', detach);
+      window.addEventListener('pagehide', detach);
+    })();
+  </script>
+</body>
+</html>

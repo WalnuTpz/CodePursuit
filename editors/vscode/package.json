@@ -1,0 +1,51 @@
+{
+  "name": "codepursuit-vscode",
+  "displayName": "CodePursuit",
+  "description": "Start or resume a CodePursuit session, share editor context and review tool actions.",
+  "version": "0.1.0",
+  "publisher": "codepursuit-local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "extensionKind": ["workspace"],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:codepursuit.askContinue",
+    "onCommand:codepursuit.switchWorkspace",
+    "onCommand:codepursuit.checkpoint",
+    "onCommand:codepursuit.rewind",
+    "onCommand:codepursuit.interrupt",
+    "onCommand:codepursuit.release"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "codepursuit.askContinue", "title": "CodePursuit: Ask / Continue" },
+      { "command": "codepursuit.switchWorkspace", "title": "CodePursuit: Switch Workspace" },
+      { "command": "codepursuit.checkpoint", "title": "CodePursuit: Create Checkpoint" },
+      { "command": "codepursuit.rewind", "title": "CodePursuit: Rewind to Checkpoint" },
+      { "command": "codepursuit.interrupt", "title": "CodePursuit: Interrupt" },
+      { "command": "codepursuit.release", "title": "CodePursuit: Release Owner" }
+    ],
+    "keybindings": [
+      {
+        "command": "codepursuit.askContinue",
+        "key": "ctrl+k ctrl+alt+p",
+        "when": "editorTextFocus && !editorReadonly && !terminalFocus && isWorkspaceTrusted && workbenchState != empty"
+      }
+    ],
+    "configuration": {
+      "title": "CodePursuit",
+      "properties": {
+        "codepursuit.executable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional absolute path to an existing Linux CodePursuit executable in the workspace extension host. Empty uses the executable found on that host's PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

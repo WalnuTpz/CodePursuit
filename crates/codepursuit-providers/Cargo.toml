@@ -1,0 +1,28 @@
+[package]
+name = "codepursuit-providers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+test-support = []
+
+[dependencies]
+base64 = "0.23.1"
+httpdate = "=1.0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10.9"
+codepursuit-core = { path = "../codepursuit-core" }
+codepursuit-platform = { path = "../codepursuit-platform" }
+codepursuit-protocol = { path = "../codepursuit-protocol" }
+rustix = { version = "1.1.4", default-features = false, features = ["event", "net", "std"] }
+ureq = { version = "=3.4.0", default-features = false, features = ["rustls"] }
+
+[dev-dependencies]
+codepursuit-testkit = { path = "../codepursuit-testkit" }
+
+[lints]
+workspace = true

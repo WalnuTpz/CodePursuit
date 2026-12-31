@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "session_id": "fixture-recovery",
+  "cursor": 7,
+  "runtime": {
+    "revision": 6,
+    "context_epoch": 0,
+    "turn": {
+      "turn_id": "fixture-recovery-turn",
+      "state": "failed",
+      "pending_approvals": [],
+      "pending_interaction": null
+    }
+  },
+  "current_attempt": {
+    "attempt_id": "fixture-recovery-attempt",
+    "outcome": "outcome_unknown",
+    "terminal_cause": {
+      "kind": "unknown_lifecycle",
+      "reason": "Provider response exceeds its byte bound"
+    },
+    "usage": [],
+    "diagnostics": []
+  },
+  "ledger_entries": 1,
+  "items": [],
+  "plan": null,
+  "managed_mutation_count": 0,
+  "managed_mutations": [],
+  "process_mutation_coverage": null
+}

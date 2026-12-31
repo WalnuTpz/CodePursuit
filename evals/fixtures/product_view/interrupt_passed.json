@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "session_id": "fixture-interrupt",
+  "cursor": 9,
+  "runtime": {
+    "revision": 7,
+    "context_epoch": 0,
+    "turn": {
+      "turn_id": "fixture-interrupt-turn",
+      "state": "interrupted",
+      "pending_approvals": [],
+      "pending_interaction": null
+    }
+  },
+  "current_attempt": {
+    "attempt_id": "fixture-interrupt-attempt",
+    "outcome": "completed",
+    "terminal_cause": null,
+    "usage": [],
+    "diagnostics": []
+  },
+  "ledger_entries": 2,
+  "items": [
+    {
+      "ledger_index": 1,
+      "updated_at": 6,
+      "content": {
+        "kind": "tool",
+        "value": {
+          "turn_id": "fixture-interrupt-turn",
+          "attempt_id": "fixture-interrupt-attempt",
+          "tool_call_id": "fixture-process",
+          "intent_digest": "fixture-digest",
+          "principal_kind": "builtin",
+          "principal_id": "skein.builtin.coding-tools.v1",
+          "operation": "process.run",
+          "arguments": "{\"schema_version\":1,\"argv\":[\"/bin/sleep\",\"120\"],\"cwd\":null,\"timeout_ms\":120000}",
+          "resources": ["process:/bin/sleep", "workspace:.:read-write"],
+          "egress_destinations": [],
+          "effects": [
+            {
+              "effect_id": "fixture-process-effect",
+              "recovery": "manual_recovery"
+            }
+          ],
+          "approval": {
+            "approval_id": "fixture-process-approval",
+            "decision": null
+          },
+          "state": "interrupted",
+          "outcome": {
+            "kind": "NotExecuted",
+            "payload": {
+              "reason": "InterruptedBeforeStart"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "plan": null,
+  "managed_mutation_count": 0,
+  "managed_mutations": [],
+  "process_mutation_coverage": {
+    "durable_intents": 1,
+    "coverage": "unmanaged"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codepursuit.local/examples/review-result.v1.schema.json",
+  "title": "CodePursuit read-only diff review result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "session_id", "turn_id", "cursor", "patch_path", "review"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "turn_id": { "type": "string", "minLength": 1 },
+    "cursor": { "type": "integer", "minimum": 0 },
+    "patch_path": { "type": "string", "minLength": 1 },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "decision", "summary", "findings"],
+      "allOf": [
+        {
+          "if": { "properties": { "decision": { "const": "no_findings" } } },
+          "then": { "properties": { "findings": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "decision": { "const": "findings" } } },
+          "then": { "properties": { "findings": { "minItems": 1 } } }
+        }
+      ],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "decision": { "enum": ["findings", "no_findings"] },
+        "summary": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["severity", "path", "line", "title", "detail"],
+            "properties": {
+              "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+              "path": { "type": "string", "minLength": 1, "pattern": "\\S" },
+              "line": {
+                "anyOf": [
+                  { "type": "integer", "minimum": 1 },
+                  { "type": "null" }
+                ]
+              },
+              "title": { "type": "string", "minLength": 1, "pattern": "\\S" },
+              "detail": { "type": "string", "minLength": 1, "pattern": "\\S" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

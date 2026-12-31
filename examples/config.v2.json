@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "tui_notifications": false,
+  "database_path": ".codepursuit/codepursuit.db",
+  "workspace_root": ".",
+  "session_id": "example-session",
+  "workspace_id": "example-workspace",
+  "provider": {
+    "kind": "openai",
+    "origin": "https://api.openai.com",
+    "base_path": "/v1",
+    "destination_fingerprint": "openai-api-v1",
+    "api_revision": "responses-v1",
+    "model": "YOUR_MODEL_ID",
+    "transport_options_fingerprint": "default-v1",
+    "credential_env": "OPENAI_API_KEY"
+  },
+  "builtin_policy": "read_only",
+  "approval_policy": "deny",
+  "instruction_policy": "disabled",
+  "egress": {
+    "expires_at_unix_ms": 4102444800000
+  }
+}

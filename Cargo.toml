@@ -1,0 +1,86 @@
+[workspace]
+members = [
+    "crates/codepursuit-core",
+    "crates/codepursuit-extensions",
+    "crates/codepursuit-platform",
+    "crates/codepursuit-protocol",
+    "crates/codepursuit-providers",
+    "crates/codepursuit-storage",
+    "crates/codepursuit-testkit",
+]
+resolver = "3"
+
+[profile.dev]
+# Keep source-level backtraces without duplicating full type debug info in every test binary.
+debug = 1
+
+[workspace.package]
+license = "MIT"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[package]
+name = "codepursuit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[example]]
+name = "editor-headless-fixture"
+path = "evals/support/editor_headless_fixture.rs"
+
+[dependencies]
+base64 = "0.23.1"
+globset = "0.4"
+html2text = "=0.17.1"
+image = { version = "=0.25.10", default-features = false }
+png = "=0.18.1"
+regex = "1"
+regex-syntax = "0.8"
+rustix = { version = "1.1", features = ["fs", "termios"] }
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm", "layout-cache", "unstable-rendered-line-info"] }
+pulldown-cmark = "0.13"
+two-face = { version = "0.5.2", default-features = false, features = ["syntect-onig"] }
+ureq = { version = "=3.4.0", default-features = false, features = ["rustls"] }
+parking_lot = "0.12"
+percent-encoding = "2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_path_to_error = "=0.1.20"
+sha2 = "0.10.9"
+shlex = "1.3"
+tempfile = "3"
+signal-hook = "0.3.18"
+similar = "2.7"
+unicode-segmentation = "1.13"
+unicode-width = "0.2"
+codepursuit-core = { path = "crates/codepursuit-core" }
+codepursuit-extensions = { path = "crates/codepursuit-extensions" }
+codepursuit-platform = { path = "crates/codepursuit-platform" }
+codepursuit-protocol = { path = "crates/codepursuit-protocol" }
+codepursuit-providers = { path = "crates/codepursuit-providers" }
+codepursuit-storage = { path = "crates/codepursuit-storage" }
+
+[target.'cfg(unix)'.dependencies]
+# Keep simultaneous resize and keyboard readiness observable on the next read.
+crossterm = { version = "0.29.0", default-features = false, features = ["osc52", "use-dev-tty"] }
+
+[dev-dependencies]
+rusqlite = { version = "0.40.1", default-features = false, features = ["bundled"] }
+codepursuit-testkit = { path = "crates/codepursuit-testkit" }
+codepursuit-extensions = { path = "crates/codepursuit-extensions", features = ["test-support"] }
+codepursuit-providers = { path = "crates/codepursuit-providers", features = ["test-support"] }
+
+[lints]
+workspace = true
